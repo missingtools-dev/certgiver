@@ -1,0 +1,17 @@
+services:
+  certgiver:
+    image: certgiver:latest   # or the published Docker Hub image: missingtools/certgiver:1.0.0
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8443:8443"          # HTTPS only; point your reverse proxy here
+    volumes:
+      - /srv/certgiver:/data   # host dir must be writable by uid 10001
+    environment:
+      KEY_ENCRYPTION: AES256-GCM            # NONE | AES256-GCM | AWS-KMS
+      KEY_ENCRYPTION_PASSPHRASE: change-me-to-a-long-random-secret
+      # KEY_ENCRYPTION_KMS_KEY_ARN: arn:aws:kms:eu-west-1:123456789012:key/...
+      PRIVATE_KEY_DOWNLOADS: DISABLED       # DISABLED | ADMIN_ONLY
+      RECOVERY_ADMIN: "false"
+      # CRL_BASE_URL: https://pki.example.internal   # embeds CRL distribution points in issued certs
+      # TLS_SANS: certgiver.internal,10.0.0.5         # extra SANs for the self-generated HTTPS cert

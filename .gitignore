@@ -1,0 +1,5 @@
+backend/internal/webui/dist/*
+!backend/internal/webui/dist/.gitkeep
+
+# Test output (logs, screenshots, generated keys)
+test/.out/
